@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Gravador: onda branca num quadrado escuro, agulha vermelha (desenho próprio do Pomar OS) -->
+  <defs>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3c"/><stop offset="1" stop-color="#121214"/></linearGradient>
+    <linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d8d8dc"/></linearGradient>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.3"/></filter>
+  </defs>
+  <rect x="10" y="10" width="108" height="108" rx="26" fill="url(#f)" filter="url(#s)"/>
+  <g stroke="url(#o)" stroke-width="4.2" stroke-linecap="round">
+    <line x1="26" y1="58" x2="26" y2="70"/><line x1="33" y1="50" x2="33" y2="78"/>
+    <line x1="40" y1="56" x2="40" y2="72"/><line x1="47" y1="42" x2="47" y2="86"/>
+    <line x1="54" y1="52" x2="54" y2="76"/><line x1="61" y1="34" x2="61" y2="94"/>
+  </g>
+  <g stroke="#8e8e93" stroke-width="4.2" stroke-linecap="round">
+    <line x1="75" y1="48" x2="75" y2="80"/><line x1="82" y1="56" x2="82" y2="72"/>
+    <line x1="89" y1="44" x2="89" y2="84"/><line x1="96" y1="54" x2="96" y2="74"/>
+    <line x1="103" y1="60" x2="103" y2="68"/>
+  </g>
+  <line x1="68" y1="26" x2="68" y2="102" stroke="#ff3b30" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="68" cy="26" r="4" fill="#ff3b30"/><circle cx="68" cy="102" r="4" fill="#ff3b30"/>
+</svg>

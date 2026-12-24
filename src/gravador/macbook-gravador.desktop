@@ -1,0 +1,23 @@
+[Desktop Entry]
+Type=Application
+X-Pomar-Nome=gravador
+X-Pomar-Name[en]={gravador.en}
+Name=Gravador
+Name[en]=Recorder
+GenericName=Gravador de Voz
+GenericName[en]=Voice Recorder
+Comment=Grave, ouça e edite memos de voz
+Comment[en]=Record, play and edit voice memos
+Exec=macbook-gravador %F
+Icon=macbook-gravador
+Terminal=false
+Categories=AudioVideo;Audio;Recorder;Utility;Qt;
+Keywords=gravador;gravar;voz;memo;memos de voz;voice memos;microfone;áudio;ditado;recorder;
+StartupWMClass=macbook-gravador
+StartupNotify=true
+Actions=nova;
+
+[Desktop Action nova]
+Name=Nova Gravação
+Name[en]=New Recording
+Exec=macbook-gravador --nova
