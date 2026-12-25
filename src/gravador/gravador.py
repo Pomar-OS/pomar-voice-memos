@@ -27,6 +27,10 @@ try:
     import marca                      # comum/marca.py: nomes da marca ativa
 except ImportError:
     marca = None
+try:
+    import som                        # comum/som.py: sons do sistema (Ajustes ▸ Som)
+except ImportError:
+    som = None
 
 from PyQt5.QtCore import (QEvent, QFileSystemWatcher, QMimeData, QObject, QPointF, QProcess, QRectF, QSize,  # noqa
                           QStandardPaths, QTimer, QUrl, Qt, pyqtSignal)
@@ -2101,6 +2105,8 @@ class Gravador(QMainWindow):
         pasta = self.onde if self.onde not in ('todas', 'favoritas', 'apagadas') else None
         g = self.indice.nova(pasta=pasta)
         wav = os.path.join(D.dir_temp(), g['id'] + '.wav')
+        if som is not None:     # o bipe toca inteiro antes de abrir o microfone (para não entrar na gravação)
+            som.tocar('record-start', espera=True)
         if not self._iniciar_sessao(wav, 'nova'):
             self.indice.contador -= 1
             return False
@@ -2207,6 +2213,8 @@ class Gravador(QMainWindow):
         sessao, self.sessao = self.sessao, None
         wav, picos, seg = sessao.concluir()
         sessao.deleteLater()
+        if som is not None:
+            som.tocar('record-stop')
         modo, self.modo_sessao = self.modo_sessao, None
         self.tempo.vermelho = False
         if modo == 'substituir':
