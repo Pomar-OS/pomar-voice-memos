@@ -1485,7 +1485,7 @@ class Gravador(QMainWindow):
         def acao(menu, texto, atalho, f, contexto=Qt.WindowShortcut):
             a = QAction(texto, self)
             if atalho:
-                a.setShortcut(QKeySequence(atalho))
+                a.setShortcuts([QKeySequence(x) for x in (atalho if isinstance(atalho, (list, tuple)) else [atalho])])
                 a.setShortcutContext(contexto)
             a.triggered.connect(lambda *_: f())
             menu.addAction(a)
@@ -1509,8 +1509,8 @@ class Gravador(QMainWindow):
         self.a_apagar = acao(m, 'Apagar', 'Ctrl+Backspace', self.apagar_atual)
         m = mb.addMenu('Controles')
         self.a_tocar = acao(m, 'Reproduzir/Pausar', 'Space', self.espaco)
-        acao(m, 'Avançar 15 segundos', 'Ctrl+Right', lambda: self.pular_seg(15))
-        acao(m, 'Voltar 15 segundos', 'Ctrl+Left', lambda: self.pular_seg(-15))
+        acao(m, 'Avançar 15 segundos', ['Ctrl+Right', 'End'], lambda: self.pular_seg(15))
+        acao(m, 'Voltar 15 segundos', ['Ctrl+Left', 'Home'], lambda: self.pular_seg(-15))
         m.addSeparator()
         acao(m, 'Mais Rápido', 'Ctrl+Shift+.', lambda: self.definir_velocidade(self.cfg['velocidade'] + 0.25))
         acao(m, 'Mais Lento', 'Ctrl+Shift+,', lambda: self.definir_velocidade(self.cfg['velocidade'] - 0.25))
